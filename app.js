@@ -117,7 +117,7 @@ const weekStrip = () => `<div class="weeks pad" role="group" aria-label="選擇�
 function openNote() {
   if (PREVIEW || standalone) return '';
   if (inLine) { const u = new URL(location.href); u.hash = ''; u.searchParams.set('openExternalBrowser', '1');
-    return `<div class="note pad small">妳正在 LINE 裡開啟。為了讓紀錄好好留著，請先<a href="${esc(u.href)}">改用手機瀏覽器開啟</a>，再加到主畫面。</div>`; }
+    return `<div class="note pad small">妳正在 LINE 裡開啟。為了讓紀錄好好留著，請<a href="${esc(u.href)}">改用手機瀏覽器開啟</a>，再加到主畫面。<br>如果沒有反應，請點畫面右上角的選單，選擇用瀏覽器開啟。</div>`; }
   return `<div class="note small">開始記錄之前，請先把這一頁加到手機主畫面，之後都從主畫面打開，紀錄才會留在同一個地方。<br><button type="button" class="link" data-go="garden" data-open="install">看看怎麼加</button></div>`;
 }
 

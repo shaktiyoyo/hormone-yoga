@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+// 在 LINE 裡打開時，自動改用手機瀏覽器，紀錄才會留得住。只試一次，跳不出去就由頁面上的提示接手。
+if (/\bLine\//i.test(navigator.userAgent) && !/[?&]openExternalBrowser=1/.test(location.search)) {
+  location.replace(location.pathname + '?openExternalBrowser=1' + location.hash);
+}
+</script>
 <title>荷爾蒙瑜伽練習紀錄</title>
 <meta name="claude:search" content="八週荷爾蒙瑜伽的手機練習紀錄頁，有每週智慧卡、動作勾選、練習前後的身心小記、書寫空間、冥想計時器，以及每完成一週就點亮一朵花的練習護照。粉白與蜜桃色花朵風格，像一本瑜伽日誌與習慣養成紀錄。">
 <meta name="theme-color" content="#fbeee9">
