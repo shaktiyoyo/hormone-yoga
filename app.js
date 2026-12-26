@@ -46,7 +46,8 @@ function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add
 /* ---------- 日期與週次 ---------- */
 const day = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 const md = d => `${d.getMonth() + 1}/${d.getDate()}`;
-const isOpen = w => PREVIEW || Date.now() >= day(w.date);
+const openAll = () => PREVIEW || Date.now() < day(OPEN_ALL_BEFORE); // 八週都打開時，紀錄歸在她選的那一週
+const isOpen = w => openAll() || Date.now() >= day(w.date);
 let peekClosed = false; // 試用版用來預覽結業後的畫面
 const closed = () => PREVIEW ? peekClosed : Date.now() >= day(CLOSE.date);
 const nowWeek = () => Math.max(1, ...WEEKS.filter(w => Date.now() >= day(w.date)).map(w => w.n));
@@ -67,8 +68,8 @@ const level = n => weekLogs(n).level;
 const LEVELS = ['第一次練習後，會長出小小的花苞。', '花苞長出來了。', '花，開了一半。', '這一週的花，為妳盛開了。'];
 // 沒有特別選擇時，依當下的日期與紀錄決定
 function draftInfo() {
-  const d = S.draft, week = d.week || (PREVIEW ? sel : nowWeek()), w = W(week), next = W(week + 1), today = iso(new Date());
-  const inside = (week === 1 && !PREVIEW || today >= w.date) && (!next || today < next.date);
+  const d = S.draft, week = d.week || (openAll() ? sel : nowWeek()), w = W(week), next = W(week + 1), today = iso(new Date());
+  const inside = !PREVIEW && openAll() || (week === 1 && !PREVIEW || today >= w.date) && (!next || today < next.date);
   return { week, kind: d.kind || (weekLogs(week).slots[0][2] ? 'self' : 'class'), date: d.date || (inside ? today : w.date) };
 }
 
@@ -455,7 +456,7 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   if (e.target.id === 'date') {
     const today = iso(new Date()); let v = e.target.value || today; if (!PREVIEW && v > today) v = today;
-    S.draft.date = v; if (!PREVIEW) S.draft.week = weekOf(v); save(); redraw('#date');
+    S.draft.date = v; if (!openAll()) S.draft.week = weekOf(v); save(); redraw('#date');
   }
   if (e.target.id === 'file' && e.target.files[0]) e.target.files[0].text().then(restore); });
 // 同時開兩個分頁時，以最新的紀錄為準

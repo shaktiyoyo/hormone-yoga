@@ -8,6 +8,17 @@
 if (/\bLine\//i.test(navigator.userAgent) && !/[?&]openExternalBrowser=1/.test(location.search)) {
   location.replace(location.pathname + '?openExternalBrowser=1' + location.hash);
 }
+// 手機瀏覽器若開著「電腦版網站」，會把頁面當成寬螢幕，字變得很小、兩側留白。偵測到時放大回手機的大小。
+(function () {
+  const short = Math.min(screen.width, screen.height), long = Math.max(screen.width, screen.height), root = document.documentElement;
+  const fit = () => {
+    const wide = matchMedia('(pointer:coarse)').matches && long / short > 1.7 && innerWidth > 700 && innerHeight > innerWidth;
+    root.style.zoom = wide ? innerWidth / (short < 600 ? short : 390) : '';
+  };
+  let width = innerWidth;
+  fit();
+  addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; fit(); } });
+})();
 </script>
 <title>荷爾蒙瑜伽練習紀錄</title>
 <meta name="claude:search" content="八週荷爾蒙瑜伽的手機練習紀錄頁，有每週智慧卡、動作勾選、練習前後的身心小記、書寫空間、冥想計時器，以及每完成一週就點亮一朵花的練習護照。粉白與蜜桃色花朵風格，像一本瑜伽日誌與習慣養成紀錄。">
