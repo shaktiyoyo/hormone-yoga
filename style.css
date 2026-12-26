@@ -82,7 +82,7 @@ input:focus,textarea:focus{outline:0;border-color:#d98f98;box-shadow:0 0 0 3px #
 .log h3{font-size:17px}
 .log p{margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}
 p+.ask{margin-top:14px}.ask{border-top:1px solid var(--line);padding:14px 0 6px}.ask p{white-space:pre-wrap;overflow-wrap:anywhere}.ask .lab{display:block;margin-top:12px}.ask textarea{min-height:80px;margin-top:6px}
-.ask .acts,.log .acts{display:flex;gap:18px}
+#asks:focus{outline:0}.ask .acts,.log .acts{display:flex;gap:18px}
 details{border-top:1px solid var(--line)}
 details:last-of-type{border-bottom:1px solid var(--line)}
 summary{min-height:56px;padding:14px 0;font-weight:500;cursor:pointer}
